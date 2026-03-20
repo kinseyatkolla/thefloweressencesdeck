@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html>
+
+  <%- include('./partials/head') %>
+  <body style="overflow:hidden;">
+    <div id="gimmeLights">
+    </div>
+    <div id="holdezCahrds"></div>
+    <div id="titleWrapper">
+      <div id="mainTitle" class="text-center">
+        <h1>
+          THE
+        </h1>
+        <h1>
+          FLOWER
+        </h1>
+        <h1>
+          ESSENCES
+        </h1>
+        <h1>
+          DECK
+        </h1>
+      </div>
+    </div>
+    <%- include('./partials/navBar') %>
+    <!-- <div id="vol1details"></div>
+    <div id="coverImageDiv4">
+    </div>
+    <div id="coverImageDiv3" style="display:none;">
+    </div>
+    <div class="text-center text-success" style="position:relative;width:100vw;z-index:1900;">
+      <span href="#" id="photo1" style="font-size:2.5em;cursor:pointer;">•</span>
+      <span href="#" id="photo2" style="opacity:.5;font-size:2.5em;cursor:pointer;">•</span>
+    </div>
+    <script type="text/javascript">
+      $('#photo1').click(function(){
+        $('#photo1')[0].style.opacity = 1;
+        $('#photo2')[0].style.opacity = .5;
+        $('#coverImageDiv3').hide()
+        $('#coverImageDiv4').show()
+      })
+      $('#photo2').click(function(){
+        $('#photo2')[0].style.opacity = 1;
+        $('#photo1')[0].style.opacity = .5;
+        $('#coverImageDiv4').hide()
+        $('#coverImageDiv3').show()
+      })
+    </script> -->
+    <!-- <div class="container" style="margin-bottom:75px;">
+      <div class="row">
+        <div class="col-xs-12">
+          <h4 style="letter-spacing:.15em;">The Flower Essences Deck, Vol 1</h4>
+          <div class="twoCol">
+              <h4 class="text-center"style="letter-spacing:1em;">INCLUDING</h4>
+              <p>agrimony, aloe vera, aspen, basil, beech, centaury,
+            cerato, chamomile, cherry plumb, chestnut bud, chicory, clematis, crab apple,
+            dandelion, dill, dogwood, elm, gentian, gorse, heather, hibiscus, holly,
+            honeysuckle, hornbeam, impatients, larch, lavender, mimulus, morning glory,
+            mullein, mustard, oak, olive, peppermint, pine, red chestnut, red clover,
+            rock rose, rock water, rosemary, sage, scleranthus, star of bethlehem,
+            sunflower, sweet chestnut, vervain, vine, walnut, water violet, white chestnut,
+            wild oat, wild rose, willow, yarrow</p>
+          </div>
+        </div>
+      </div>
+      <div class="row" style="display:none;">
+        <div class="col-xs-12">
+          <h4 style="letter-spacing:.15em;">The Flower Essences Deck, Vol 2</h4>
+          <div class="twoCol">
+            <p>
+              The Flower Essences Deck, Volume 2 is in the very early stages of
+              coming together. Be sure to join our mailing list if you are interested
+              in hearing when Volume 2 is available for presale.
+            </p>
+              <h4 class="text-center"style="letter-spacing:1em;">INCLUDING</h4>
+              <p>agrimony, aloe vera, aspen, basil, beech, centaury,
+            cerato, chamomile, cherry plumb, chestnut bud, chicory, clematis, crab apple,
+            dandelion, dill, dogwood, elm, gentian, gorse, heather, hibiscus, holly,
+            honeysuckle, hornbeam, impatients, larch, lavender, mimulus, morning glory,
+            mullein, mustard, oak, olive, peppermint, pine, red chestnut, red clover,
+            rock rose, rock water, rosemary, sage, scleranthus, star of bethlehem,
+            sunflower, sweet chestnut, vervain, vine, walnut, water violet, white chestnut,
+            wild oat, wild rose, willow, yarrow</p>
+          </div>
+        </div>
+      </div>
+    </div> -->
+    </div>
+    <script>
+    $(function(){
+      $('#holdezCahrds')[0].style.height = window.outterHeight+"px";
+      $('#titleWrapper')[0].style.height = window.innerHeight+"px";
+      $('#gimmeLights')[0].style.height = window.outterHeight+"px";
+      $('#gimmeLights').append('<img src="images/yellow-light.png" style="width:150vw;min-width:1200px;position:absolute;top:-20px;left:0;opacity: 0.3;">')
+      $('#gimmeLights').append('<img src="images/pink-light.png" style="width:150vw;min-width:1200px;position:absolute;top:-500px;left:-400px;opacity: 0.3;">')
+      $('#gimmeLights').append('<img src="images/blue-light.png" style="width:150vw;min-width:1200px;position:absolute;top:-600px;left:400px;opacity: 0.3;">')
+      var zIndexCounter = 10;
+      var allTheFlowers = ['agrimony','aloevera','aspen','basil','beech','centaury',
+    'cerato','chamomile','cherryplumb','chestnutbud','chicory','clematis','crabapple',
+    'dandelion','dill','dogwood','elm','gentian','gorse','heather','hibiscus','holly',
+    'honeysuckle','hornbeam','larch','lavender','mimulus','morningglory',
+    'mullein','mustard','oak','olive','peppermint','pine','redchestnut','redclover',
+    'rockrose','rockwater','rosemary','sage','scleranthus','starofbethlehem',
+    'sunflower','sweetchestnut','vervain','vine','walnut','waterviolet','whitechestnut',
+    'wildoat','wildrose','willow','yarrow'];
+    var cardBoxShadow = "1px 1px 3px 0px rgba(0,0,0,0.1)";
+      allTheFlowers.forEach(function(fwr){
+        let thinItOut = Math.random();
+        if (thinItOut < .66 && thinItOut > .33){
+          let rotationDegree = Math.random()*360;
+          let moveX = Math.random()*window.innerWidth;
+          let moveY = Math.random()*window.innerHeight;
+          $("#holdezCahrds").append('<img src="images/cards/'+fwr+
+          '.png" style="width:200px;position:absolute;border-radius:10px;z-index:'
+          +zIndexCounter+';top:'+moveY+'px;left:'+moveX+'px;transform:rotate('
+          +rotationDegree+'deg);cursor:pointer;box-shadow:'+cardBoxShadow
+          +'" class="draggableCard">');
+          zIndexCounter++;
+        }
+      })
+      $('#mainTitle')[0].style.zIndex = zIndexCounter;
+      zIndexCounter++;
+      $(".draggableCard").draggable({
+        start: function (event, ui) {
+            cardBoxShadow = "4px 3px 9px 1px rgba(0,0,0,0.05)";
+            let holdThisHere = $(this)[0].style.transform;
+            let rotateCheck = holdThisHere.slice(7, (holdThisHere.toString.length-4))
+            let fromZero = rotateCheck - 0;
+            let from180 = rotateCheck - 180;
+            let from360 = rotateCheck - 360;
+            let calculateRotate = [Math.abs(fromZero),Math.abs(from180),Math.abs(from360)];
+            let smallestPlz = ['rotate(0deg)',calculateRotate[0]];
+            if(smallestPlz[1]>calculateRotate[1]){
+              smallestPlz = ['rotate(180deg)',calculateRotate[1]]
+            }
+            if(smallestPlz[1]>calculateRotate[2]){
+              smallestPlz = ['rotate(360deg)',calculateRotate[2]]
+            }
+            let doItNowww = smallestPlz[0];
+            $(this)[0].style.boxShadow=cardBoxShadow;
+            $(this)[0].style.transform=doItNowww;
+            $(this)[0].style.width="250px";
+            $(this)[0].style.zIndex=zIndexCounter;
+            zIndexCounter++;
+        },
+        stop: function (event, ui) {
+            $(this)[0].style.width="200px";
+            cardBoxShadow = "1px 1px 3px 0px rgba(0,0,0,0.1)";
+            $(this)[0].style.boxShadow=cardBoxShadow;
+
+        }
+    });
+    $('#mainTitle').show();
+
+    });
+    </script>
+  </body>
+</html>
